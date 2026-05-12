@@ -1,0 +1,27 @@
+Case Study Two
+===============
+
+PART A : WHAT I HAVE DONE 
+-------------------------
+1) Read the code in the repo and identified how the existing test setup works.
+
+2) Added one new unit test for filter_sources_in_cone in tests/test_coordinates.py:
+    - test_filter_sources_in_cone_includes_source_on_radius_boundary
+
+3) Updated .github/workflows/ci.yml:
+    - Triggers on push and pull_request.
+    - Test job runs pytest with line coverage on package ci_case_study and fails below 85%.
+    - Docker job builds the root Dockerfile and pushes an image to ttl.sh (for now its anonymous push).
+
+
+PART B :  SHORT NOTE ASKED IN MY SUBMISSION
+-------------------------------------------
+
+1) What behaviour does your test check?
+   This test checks that filter_sources_in_cone includes a source located exactly on the boundary of the search radius. The function description says the cone search is inclusive, meaning a source at separation <= radius_deg should be included. To keep the angular distance simple and predictable, the test places the center at (10, 0) and the source at (11, 0) with a radius of 1.0, using the equator where one degree in RA approximately corresponds to one degree on the sky.
+
+2) Why did you choose that case?
+   I chose this boundary case because inclusive versus exclusive comparisons (<= vs <) are a common source of subtle bugs in filtering logic. Testing the exact boundary helps confirm that the implementation follows the intended inclusive behavior, rather than only checking points clearly inside the cone.
+
+3) How did you verify it?
+   Locally: install dev deps (pip install -e .[dev]) and run pytest with coverage, e.g.python -m pytest -q --cov=ci_case_study --cov-report=term-missing --cov-fail-under=85
